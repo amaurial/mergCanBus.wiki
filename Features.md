@@ -1,4 +1,4 @@
-The library allows the user to create intelligent CBUS modules with the full functionalities without worrying with the CBUS protocol.
+The library allows the user to create intelligent CBUS modules with full functionalities without worrying with the CBUS protocol.
 The library offers the following features:
 * automatic handle of the cbus messages.
 * learn the events in automatic form
