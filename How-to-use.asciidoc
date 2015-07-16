@@ -63,69 +63,69 @@ Those values are important because they define the eprom memory organization whe
 
 So far the start of our code will be:
 ----
-    #include <Arduino.h>
-    #include <SPI.h>
-    #include <MergCBUS.h>
-    #include <Message.h>
-    #include <EEPROM.h>
+#include <Arduino.h>
+#include <SPI.h>
+#include <MergCBUS.h>
+#include <Message.h>
+#include <EEPROM.h>
 
-    //module merg variables
-    #define GREEN_LED       5    //Green led pin
-    #define YELLOW_LED      4    //Yellow led pin
-    #define PUSH_BUTTON     3    //Push button pin    
-    #define NUM_NODE_VARS   1    //node variables
-    #define NUM_EVENTS      40   //supported events
-    #define NUM_EVENTS_VARS 0    //supported events variables
-    #define NUM_DEVICES     0    //number of device numbers
-    #define MODULE_ID      55   //module id
-    #define MANUFACTURER_ID 165 //manufacturer id
-    #define MIN_CODE       0    //min code version
-    #define MAX_CODE       1    //max code version
+//module merg variables
+#define GREEN_LED       5    //Green led pin
+#define YELLOW_LED      4    //Yellow led pin
+#define PUSH_BUTTON     3    //Push button pin    
+#define NUM_NODE_VARS   1    //node variables
+#define NUM_EVENTS      40   //supported events
+#define NUM_EVENTS_VARS 0    //supported events variables
+#define NUM_DEVICES     0    //number of device numbers
+#define MODULE_ID      55   //module id
+#define MANUFACTURER_ID 165 //manufacturer id
+#define MIN_CODE       0    //min code version
+#define MAX_CODE       1    //max code version
 
-    #define NODE_NUMBER     999  //two byte number    
-    #define CANPORT         53   //where the mcp2551 is conected. using ArduinoMega
+#define NODE_NUMBER     999  //two byte number    
+#define CANPORT         53   //where the mcp2551 is conected. using ArduinoMega
     
-    //semaphore leds
-    #define GREEN 10        //green led pin
-    #define YELLOW 11       //yellow led pin
-    #define RED 12          //red led pin
-    //default time in milliseconds to keep the yellow light on.
-    //The user can configure multiple of this number by changing the 1st Node variable
-    #define TRANSITION_TIME  20  
-    #define NNVar1           40   //the yellow light will stay on for 2 seconds
+//semaphore leds
+#define GREEN 10        //green led pin
+#define YELLOW 11       //yellow led pin
+#define RED 12          //red led pin
+//default time in milliseconds to keep the yellow light on.
+//The user can configure multiple of this number by changing the 1st Node variable
+#define TRANSITION_TIME  20  
+#define NNVar1           40   //the yellow light will stay on for 2 seconds
 
-    //create the object to manage the node
-    MergCBUS cbus()=MergCBUS(NODE_VARS,NUM_EVENTS,NUM_EVENTS_VARS,NUM_DEVICES); 
+//create the object to manage the node
+MergCBUS cbus()=MergCBUS(NODE_VARS,NUM_EVENTS,NUM_EVENTS_VARS,NUM_DEVICES); 
 
-    void setup(){
-       //Configuration data for the node
-       cbus.getNodeId()->setNodeName("SEMAPHOR",8);         //node name
-       cbus.getNodeId()->setModuleId(MODULE_ID);            //module number
-       cbus.getNodeId()->setManufacturerId(MANUFACTURER_ID);//merg code
-       cbus.getNodeId()->setMinCodeVersion(MIN_CODE);       //Version 1
-       cbus.getNodeId()->setMaxCodeVersion(MAX_CODE);
-       cbus.getNodeId()->setProducerNode(false);
-       cbus.getNodeId()->setConsumerNode(true);       
-       cbus.setPushButton(PUSH_BUTTON);//set the push button ports      
-       cbus.setLeds(GREEN_LED,YELLOW_LED);//set the led ports
+void setup(){
+   //Configuration data for the node
+   cbus.getNodeId()->setNodeName("SEMAPHOR",8);         //node name
+   cbus.getNodeId()->setModuleId(MODULE_ID);            //module number
+   cbus.getNodeId()->setManufacturerId(MANUFACTURER_ID);//merg code
+   cbus.getNodeId()->setMinCodeVersion(MIN_CODE);       //Version 1
+   cbus.getNodeId()->setMaxCodeVersion(MAX_CODE);
+   cbus.getNodeId()->setProducerNode(false);
+   cbus.getNodeId()->setConsumerNode(true);       
+   cbus.setPushButton(PUSH_BUTTON);//set the push button ports      
+   cbus.setLeds(GREEN_LED,YELLOW_LED);//set the led ports
        
-       //used to manually reset the node. while turning on keep the button pressed
-       //this forces the node for slim mode with an empty memory for learned events and devices
-      if (digitalRead(PUSH_BUTTON)==LOW){         
-         cbus.setUpNewMemory();
-         cbus.saveNodeFlags();
-         //set the default value
-         cbus.setNodeVariable(1,NNVar1);
-      }
+   //used to manually reset the node. while turning on keep the button pressed
+   //this forces the node for slim mode with an empty memory for learned events and devices
+   if (digitalRead(PUSH_BUTTON)==LOW){         
+      cbus.setUpNewMemory();
+      cbus.saveNodeFlags();
+      //set the default value
+      cbus.setNodeVariable(1,NNVar1);
+   }
 
-       //initiate the can bus layer.
-       cbus.initCanBus(CANPORT);  //initiate the transport layer
-    }
+   //initiate the can bus layer.
+   cbus.initCanBus(CANPORT);  //initiate the transport layer
+}
 
-    void loop(){
-      cbus.cbusRead();
-      cbus.run();
-    }
+void loop(){
+   cbus.cbusRead();
+   cbus.run();
+}
 ----
 
 The module starts in SLIM mode, so it is necessary to press the push button for 6 seconds for the module to change to do a self enumeration and, if succeed, it will receive a new can id and a new node number and save it to memory. If the module is restarted it will keep the last configuration, it means, it will start in FLIM mode with the given node number and can id. 
