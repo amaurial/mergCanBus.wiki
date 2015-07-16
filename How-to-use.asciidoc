@@ -6,10 +6,9 @@
 
 toc::[]
 
-
 The library follows the design of a merg module. For more information see the developers guide http://www.merg.org.uk/documents/Developer_6a.pdf.
 
-==. Necessary definitions
+== Necessary definitions
 
 For a module to be compatible with the Merg FCU the user has to define the following properties:
 
@@ -28,7 +27,7 @@ For a module to be compatible with the Merg FCU the user has to define the follo
 
 The library also supports the LEDs and the push button behaviour from the merg modules.
 
-==. Example with instructions for a consumer module
+== Example with instructions for a consumer module
 
 Each module has a specific behaviour. It might react on other events or generate events based on some kind of input. Nothing better as an example to illustrate the library usage. Let's use the semaphore example:
 
@@ -216,4 +215,4 @@ When transitioning from yellow to red the module requests the node variable used
 
 The full code can be found https://github.com/amaurial/mergCanBus/blob/master/examples/semaphore/semaphore.ino[here].
 
-## Example for a producer module
+== Example for a producer module
