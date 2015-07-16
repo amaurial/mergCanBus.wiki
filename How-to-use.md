@@ -60,30 +60,50 @@ So far the start of our code will be:
     #include <EEPROM.h>
 
     //module merg variables
-    #define GREEN_LED 5       //Green led pin
-    #define YELLOW_LED 4      //Yellow led pin
-    #define PUSH_BUTTON 3     //Push button pin    
-    #define NODE_VARS 1       //node variables
-    #define NUM_EVENTS 40     //supported events
-    #define NUM_EVENTS_VARS 0 //supported events variables
-    #define NUM_DEVICE_NUMBERS 0 //number of device numbers
-    #define NODE_NUMBER  999   //two byte number    
-    #define CAN_PIN 6         //where the mcp2551 is conected
+    #define GREEN_LED       5    //Green led pin
+    #define YELLOW_LED      4    //Yellow led pin
+    #define PUSH_BUTTON     3    //Push button pin    
+    #define NUM_NODE_VARS   1    //node variables
+    #define NUM_EVENTS      40   //supported events
+    #define NUM_EVENTS_VARS 0    //supported events variables
+    #define NUM_DEVICES     0    //number of device numbers
+    #define MODULE_ID      55   //module id
+    #define MANUFACTURER_ID 165 //manufacturer id
+    #define MIN_CODE       0    //min code version
+    #define MAX_CODE       1    //max code version
+
+    #define NODE_NUMBER     999  //two byte number    
+    #define CANPORT         53   //where the mcp2551 is conected. using ArduinoMega
     
     //semaphore leds
     #define GREEN 10        //green led pin
     #define YELLOW 11       //yellow led pin
     #define RED 12          //red led pin
+    #define TRANSITION_TIME  20  //default time in milli to keep the yellow light on. the user can configure multiple of this number by changing the 1st Node variable
 
-    MergCBUS cbus()=MergCBUS(NODE_VARS,NUM_EVENTS,NUM_EVENTS_VARS,NUM_DEVICE_NUMBERS); 
+    //create the object to manage the node
+    MergCBUS cbus()=MergCBUS(NODE_VARS,NUM_EVENTS,NUM_EVENTS_VARS,NUM_DEVICES); 
+
     void setup(){
-       cbus.getNodeId()->setNodeName("SEMAPHOR",8);  //node name
-       cbus.getNodeId()->setModuleId(77);            //module number
-       cbus.getNodeId()->setManufacturerId(165);    //merg code
-       cbus.getNodeId()->setMaxCodeVersion(1);      //Version 1.0
-       cbus.getNodeId()->setMinCodeVersion(0);              
-       cbus.getNodeId()->setProducerNode(false);   
-       cbus.getNodeId()->setConsumerNode(true);     //just consumer mode
-       cbus.setStdNN(NODE_NUMBER);                  //standard node number when in SLIM mode.
+       //Configuration data for the node
+       cbus.getNodeId()->setNodeName("SEMAPHOR",8);         //node name
+       cbus.getNodeId()->setModuleId(MODULE_ID);            //module number
+       cbus.getNodeId()->setManufacturerId(MANUFACTURER_ID);//merg code
+       cbus.getNodeId()->setMinCodeVersion(MIN_CODE);       //Version 1
+       cbus.getNodeId()->setMaxCodeVersion(MAX_CODE);
+       cbus.getNodeId()->setProducerNode(false);
+       cbus.getNodeId()->setConsumerNode(true);
+       cbus.setStdNN(999); //standard node number when in SLIM mode
+       
+       //optional
+       cbus.setLeds(GREEN_LED,YELLOW_LED);//set the led ports
+       cbus.setPushButton(PUSH_BUTTON);//set the push button ports       
+
+       //initiate the can bus layer.
+       cbus.initCanBus(CANPORT);  //initiate the transport layer
     }
 
+   void loop(){
+     cbus.cbusRead();
+     cbus.run();
+   }
