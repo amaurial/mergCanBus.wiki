@@ -194,7 +194,7 @@ void turnLightsOn(){
 
 After the library process and event it will call `myUserFunc()` and and pass a reference for the actual received message and a reference to the library itself. In our example, we check if the received message is a message that was learned before `mcbus->eventMatch()`. It also checks if is an On or Off event `mcbus->isAccOn()`. 
 
-If the module would expect an On or Off event with parameter then the user would have to check the opc value by calling `message->getOpc()` and comparing to the values `OPC_ACON, OPC_ACON1, OPC_ACON2, OPC_ACON3, OPC_ASON, OPC_ASON1, OPC_ASON2, OPC_ASON3` for on events or comparing to `OPC_ACOF, OPC_ACOF1, OPC_ACOF2, OPC_ACOF3, OPC_ASOF, OPC_ASOF1, OPC_ASOF2, OPC_ASOF3` for off events. The user could then extract the parameter by calling `message->getAccExtraData(index)` where index is the of the variable in the message.
+If the module would expect an On or Off event with parameter then the user would have to check the opc value by calling `message->getOpc()` and comparing to the values `OPC_ACON, OPC_ACON1, OPC_ACON2, OPC_ACON3, OPC_ASON, OPC_ASON1, OPC_ASON2, OPC_ASON3` for on events or comparing to `OPC_ACOF, OPC_ACOF1, OPC_ACOF2, OPC_ACOF3, OPC_ASOF, OPC_ASOF1, OPC_ASOF2, OPC_ASOF3` for off events. The user could then extract the parameter by calling `message->getAccExtraData(i)` where `i` is the index of the variable in the message starting by 1.
 
 When transitioning from yellow to red the module requests the node variable used to define the time the yellow light will stay on:
 
