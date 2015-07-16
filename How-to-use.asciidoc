@@ -7,7 +7,7 @@ Using the library
 
 toc::[]
 
-The library follows the design of a merg module. For more information see the developers guide http://www.merg.org.uk/documents/Developer_6a.pdf.
+The library follows the design of a merg module. For more information see the  http://www.merg.org.uk/documents/Developer_6a.pdf[developers guide].
 
 == Necessary definitions
 
@@ -49,11 +49,13 @@ Based on that, let's define our module properties:
 
 [NOTE]
 ====
+
 **To start the library the user has to inform**
 * the amount node variables
 * the amount of events
 * the amount of events variables
 * the amount of device numbers
+
 ====
 
 Those values are important because they define the eprom memory organization when learning events. When first loading a sketch the library will format the eprom with a proper format and write a flag indicating it is a Merg module. If the user changes the supported events, node variables, event variables or device numbers then a call to setUpNewMemory() has to be made:
