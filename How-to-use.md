@@ -41,9 +41,12 @@ To start the library the user has to inform
 * the amount of events variables
 * the amount of device numbers
 
-Those values are important because they define the eprom memory organization when learning events.
+Those values are important because they define the eprom memory organization when learning events. When first loading a sketch the library will format the eprom with a proper format and write a flag indicating it is a Merg module. If the user changes the supported events, node variables, event variables or device numbers then a call to setUpNewMemory() has to be made:
 
-The start of our code will be:
+    cbus.setUpNewMemory()
+
+
+So far the start of our code will be:
 
     #include <Arduino.h>
     #include <SPI.h>
