@@ -50,9 +50,8 @@ Those values are important because they define the eprom memory organization whe
 
     cbus.setUpNewMemory()
 
-
 So far the start of our code will be:
-
+----
     #include <Arduino.h>
     #include <SPI.h>
     #include <MergCBUS.h>
@@ -103,7 +102,15 @@ So far the start of our code will be:
        cbus.initCanBus(CANPORT);  //initiate the transport layer
     }
 
-   void loop(){
-     cbus.cbusRead();
-     cbus.run();
-   }
+    void loop(){
+      cbus.cbusRead();
+      cbus.run();
+    }
+----
+
+At this point our code can receive messages from other modules.
+
+The module starts in SLIM mode, so it is necessary to press the push button for 6 seconds for the module to change to do a self enumeration and, if succeed, it will receive a new can id and a new node number and save it to memory. If the module is restarted it will keep the last configuration, it means, it will start in FLIM mode with the given node number and can id. 
+
+To turn it back to SLIM mode, just press the button again for 6 seconds and it will set its node number to the user defined node number if the module is a producer node. This can be done by calling the method `setStdNN(nn)`, where `nn` is a 2 bytes number.
+ 
