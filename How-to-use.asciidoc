@@ -89,7 +89,9 @@ So far the start of our code will be:
     #define GREEN 10        //green led pin
     #define YELLOW 11       //yellow led pin
     #define RED 12          //red led pin
-    #define TRANSITION_TIME  20  //default time in milliseconds to keep the yellow light on. the user can configure multiple of this number by changing the 1st Node variable
+    //default time in milliseconds to keep the yellow light on.
+    //The user can configure multiple of this number by changing the 1st Node variable
+    #define TRANSITION_TIME  20  
     #define NNVar1           40   //the yellow light will stay on for 2 seconds
 
     //create the object to manage the node
