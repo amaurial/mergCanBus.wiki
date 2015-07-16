@@ -11,3 +11,6 @@ The library offers the following features:
 * full compatibility with FCU
 * allow the user define the amount of node variables and the number of learned events. limited by the arduino board memory.
 
+What is not supported:
+* automatic handle of DCC messages. one would use this if building a CAB.
+* automatic software upload
