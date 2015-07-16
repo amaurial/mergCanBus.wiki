@@ -1,5 +1,5 @@
 Using the library
-============================
+=================
 :toc:
 :toclevels: 1
 :Some attr: Some value
@@ -9,7 +9,7 @@ toc::[]
 
 The library follows the design of a merg module. For more information see the developers guide http://www.merg.org.uk/documents/Developer_6a.pdf.
 
-== Necessary definitions
+==. Necessary definitions
 
 For a module to be compatible with the Merg FCU the user has to define the following properties:
 
