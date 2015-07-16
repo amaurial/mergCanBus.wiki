@@ -21,7 +21,7 @@ For a module to be compatible with the Merg FCU the user has to define the follo
 
 The library also supports the LEDs and the push button behaviour from the merg modules.
 
-## Example with instructions
+## Example with instructions for a consumer module
 
 Each module has a specific behaviour. It might react on other events or generate events based on some kind of input. Nothing better as an example to illustrate the library usage. Let's use the semaphore example:
 
@@ -80,6 +80,7 @@ So far the start of our code will be:
     #define YELLOW 11       //yellow led pin
     #define RED 12          //red led pin
     #define TRANSITION_TIME  20  //default time in milliseconds to keep the yellow light on. the user can configure multiple of this number by changing the 1st Node variable
+    #define NNVar1           40   //the yellow light will stay on for 2 seconds
 
     //create the object to manage the node
     MergCBUS cbus()=MergCBUS(NODE_VARS,NUM_EVENTS,NUM_EVENTS_VARS,NUM_DEVICES); 
@@ -92,12 +93,18 @@ So far the start of our code will be:
        cbus.getNodeId()->setMinCodeVersion(MIN_CODE);       //Version 1
        cbus.getNodeId()->setMaxCodeVersion(MAX_CODE);
        cbus.getNodeId()->setProducerNode(false);
-       cbus.getNodeId()->setConsumerNode(true);
-       cbus.setStdNN(999); //standard node number when in SLIM mode
-       
-       //optional
+       cbus.getNodeId()->setConsumerNode(true);       
+       cbus.setPushButton(PUSH_BUTTON);//set the push button ports      
        cbus.setLeds(GREEN_LED,YELLOW_LED);//set the led ports
-       cbus.setPushButton(PUSH_BUTTON);//set the push button ports       
+       
+       //used to manually reset the node. while turning on keep the button pressed
+       //this forces the node for slim mode with an empty memory for learned events and devices
+      if (digitalRead(PUSH_BUTTON)==LOW){         
+         cbus.setUpNewMemory();
+         cbus.saveNodeFlags();
+         //set the default value
+         cbus.setNodeVariable(1,NNVar1);
+      }
 
        //initiate the can bus layer.
        cbus.initCanBus(CANPORT);  //initiate the transport layer
@@ -200,4 +207,5 @@ When transitioning from yellow to red the module requests the node variable used
 
 `byte interval=cbus.getNodeVar(1);`
 
+## Example for a producer module
 
