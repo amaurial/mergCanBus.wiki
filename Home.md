@@ -2,6 +2,8 @@ Welcome to the mergCanBus wiki!
 
 This project has the objective to port the can bus protocol from Model Rail Merg to Arduino and allows custom developments.
 
+The branch "lowmemory" is targeted to small devices. There shouldn't be any considerable performance differences.
+
 The feature list is [here](https://github.com/amaurial/mergCanBus/wiki/Features).
 
 See how to install [here](https://github.com/amaurial/mergCanBus/wiki/How-to-install).
