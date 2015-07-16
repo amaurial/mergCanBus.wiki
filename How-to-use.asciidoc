@@ -9,7 +9,7 @@ toc::[]
 
 The library follows the design of a merg module. For more information see the developers guide http://www.merg.org.uk/documents/Developer_6a.pdf.
 
-### Necessary definitions
+== Necessary definitions
 
 For a module to be compatible with the Merg FCU the user has to define the following properties:
 
@@ -28,7 +28,7 @@ For a module to be compatible with the Merg FCU the user has to define the follo
 
 The library also supports the LEDs and the push button behaviour from the merg modules.
 
-### Example with instructions for a consumer module
+== Example with instructions for a consumer module
 
 Each module has a specific behaviour. It might react on other events or generate events based on some kind of input. Nothing better as an example to illustrate the library usage. Let's use the semaphore example:
 
@@ -58,7 +58,7 @@ Based on that, let's define our module properties:
 
 Those values are important because they define the eprom memory organization when learning events. When first loading a sketch the library will format the eprom with a proper format and write a flag indicating it is a Merg module. If the user changes the supported events, node variables, event variables or device numbers then a call to setUpNewMemory() has to be made:
 
-    cbus.setUpNewMemory()
+    `cbus.setUpNewMemory()`
 
 So far the start of our code will be:
 ----
