@@ -13,6 +13,8 @@ For a module to be compatible with the Merg FCU the user has to define the follo
 * the amount of supported events
 * the amount of supported variables
 * the amount of supported events variables
+* the amount of device numbers (see the device number definition in the merg developer's guide)
+* the node number when in SLIM mode
 
 The library also supports the LEDs and the push button behaviour from the merg modules.
 
@@ -33,25 +35,47 @@ node variables: 1 (the time in milliseconds multiple of 50ms that the yellow lig
 LEDs: yellow and green
 push button: yes
 
+To start the library the user has to inform
+* the amount node variables
+* the amount of events
+* the amount of events variables
+* the amount of device numbers
+
+Those values are important because they define the eprom memory organization when learning events.
+
 The start of our code will be:
+
     #include <Arduino.h>
     #include <SPI.h>
     #include <MergCBUS.h>
     #include <Message.h>
     #include <EEPROM.h>
 
-    #define GREEN_LED 5       //merg green led port
-    #define YELLOW_LED 4      //merg yellow led port
-    #define PUSH_BUTTON 3     //std merg push button
-    #define PUSH_BUTTON1 9    //debug push button
+    //module merg variables
+    #define GREEN_LED 5       //Green led pin
+    #define YELLOW_LED 4      //Yellow led pin
+    #define PUSH_BUTTON 3     //Push button pin    
+    #define NODE_VARS 1       //node variables
+    #define NUM_EVENTS 40     //supported events
+    #define NUM_EVENTS_VARS 0 //supported events variables
+    #define NUM_DEVICE_NUMBERS 0 //number of device numbers
+    #define NODE_NUMBER  999   //two byte number    
+    #define CAN_PIN 6         //where the mcp2551 is conected
+    
     //semaphore leds
-    #define GREEN 10        //green led
-    #define YELLOW 11        //green led
-    #define RED 12        //green led
-    #define TRANSITION_TIME  2000 //time in milli to keep the yellow light on
+    #define GREEN 10        //green led pin
+    #define YELLOW 11       //yellow led pin
+    #define RED 12          //red led pin
 
+    MergCBUS cbus()=MergCBUS(NODE_VARS,NUM_EVENTS,NUM_EVENTS_VARS,NUM_DEVICE_NUMBERS); 
+    void setup(){
+       cbus.getNodeId()->setNodeName("SEMAPHOR",8);  //node name
+       cbus.getNodeId()->setModuleId(77);            //module number
+       cbus.getNodeId()->setManufacturerId(165);    //merg code
+       cbus.getNodeId()->setMaxCodeVersion(1);      //Version 1.0
+       cbus.getNodeId()->setMinCodeVersion(0);              
+       cbus.getNodeId()->setProducerNode(false);   
+       cbus.getNodeId()->setConsumerNode(true);     //just consumer mode
+       cbus.setStdNN(NODE_NUMBER);                  //standard node number when in SLIM mode.
+    }
 
-
-
-
- 
