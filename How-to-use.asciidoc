@@ -1,5 +1,6 @@
-=. Using the library
+Using the library
 =================
+
 :toc:
 :toclevels: 1
 :Some attr: Some value
