@@ -207,5 +207,6 @@ When transitioning from yellow to red the module requests the node variable used
 
 `byte interval=cbus.getNodeVar(1);`
 
-## Example for a producer module
+The full code can be found [here](https://github.com/amaurial/mergCanBus/blob/master/examples/semaphore/semaphore.ino).
 
+## Example for a producer module
