@@ -1,4 +1,4 @@
-Using the library
+==. Using the library
 =================
 :toc:
 :toclevels: 1
@@ -28,7 +28,7 @@ For a module to be compatible with the Merg FCU the user has to define the follo
 
 The library also supports the LEDs and the push button behaviour from the merg modules.
 
-== Example with instructions for a consumer module
+==. Example with instructions for a consumer module
 
 Each module has a specific behaviour. It might react on other events or generate events based on some kind of input. Nothing better as an example to illustrate the library usage. Let's use the semaphore example:
 
