@@ -10,7 +10,8 @@ The library offers the following features:
 * support the MERG push button to toggle between FLIM and SLIM
 * full compatibility with FCU
 * allow the user define the amount of node variables and the number of learned events. limited by the arduino board memory.
+* automatic handle of DCC messages. one would use this if building a CAB or drive locos automatically.
 
 What is not supported:
-* automatic handle of DCC messages. one would use this if building a CAB.
+
 * automatic software upload
