@@ -3,7 +3,7 @@ The library offers the following features:
 * automatic handle of the cbus messages.
 * learn the events in automatic form
 * supports both flim and slim mode. in slim mode the node number has to be hardcoded or an extra hardware added to the arduino board to set it.
-* handles the accessory messages, config messages and general messages. dcc messages not implemented. 
+* handles the accessory messages, config messages and general messages.
 * saves the parameters in the eprom automatically.
 * matches automatically the incoming events with the learned events.
 * support the MERG boads leds (yellow and green)
